@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Word Challenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="menu" class="panel">
+  <h1>WORD CHALLENGE</h1>
+  <button onclick="startSingle()">Single Player</button>
+  <button onclick="createRoom()">Create Room</button>
+  <input id="roomInput" placeholder="Room Code">
+  <button onclick="joinRoom()">Join Room</button>
+  <p id="roomCode"></p>
+</div>
+
+<div id="game" class="panel hidden">
+
+  <div class="top">
+    <div class="turn" id="turn">Your Turn</div>
+    <div class="timer" id="timer">10</div>
+  </div>
+
+  <div class="letter-box">
+    Required Letter:
+    <div id="lastLetter">-</div>
+  </div>
+
+  <div class="bars">
+    <div class="bar me"><span id="myBar"></span></div>
+    <div class="bar enemy"><span id="enemyBar"></span></div>
+  </div>
+
+  <input id="wordInput" placeholder="Type your word">
+  <button onclick="sendWord()">SEND</button>
+
+  <div class="logs">
+    <div>
+      <h3>You</h3>
+      <div id="myWords"></div>
+    </div>
+    <div>
+      <h3>Opponent</h3>
+      <div id="enemyWords"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

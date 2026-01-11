@@ -1,0 +1,215 @@
+﻿:root {
+  --bg: #020617;
+  --panel: #0f172a;
+  --card: #020617;
+  --me: #22c55e;
+  --enemy: #ef4444;
+  --accent: #38bdf8;
+  --gold: #fde047;
+  --muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background:
+    radial-gradient(circle at top, #0f172a, #020617 70%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: white;
+}
+
+/* ===== PANELS ===== */
+.panel {
+  width: 480px;
+  background: linear-gradient(180deg, #0f172a, #020617);
+  padding: 22px;
+  border-radius: 24px;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.9),
+    inset 0 0 0 1px rgba(148,163,184,.1);
+}
+
+.hidden { display: none; }
+
+/* ===== MENU ===== */
+#menu h1 {
+  text-align: center;
+  letter-spacing: 3px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #38bdf8, #22c55e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(56,189,248,.4);
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: #020617;
+  color: white;
+  margin: 8px 0;
+  outline: none;
+  box-shadow: inset 0 0 0 1px rgba(148,163,184,.15);
+}
+
+/* ===== TOP INFO ===== */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.turn {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+/* ===== TIMER (CIRCLE FEEL) ===== */
+.timer {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #020617 55%, #ef4444 56%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 900;
+  color: #ef4444;
+  font-size: 16px;
+  box-shadow: 0 0 20px rgba(239,68,68,.4);
+}
+
+/* ===== LETTER HERO ===== */
+.letter-box {
+  margin: 16px 0;
+  text-align: center;
+}
+
+.letter-box span {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+#lastLetter {
+  margin-top: 6px;
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow:
+    0 0 15px rgba(253,224,71,.6),
+    0 0 40px rgba(253,224,71,.3);
+}
+
+/* ===== SCORE BARS ===== */
+.bars {
+  margin: 14px 0;
+}
+
+.bar {
+  height: 12px;
+  background: #020617;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(148,163,184,.15);
+  margin: 6px 0;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  transition: width .3s ease;
+}
+
+.me span {
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+}
+
+.enemy span {
+  background: linear-gradient(90deg, #ef4444, #b91c1c);
+}
+
+/* ===== INPUT ===== */
+#wordInput {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ===== LOGS ===== */
+.logs {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.logs > div {
+  flex: 1;
+  background: linear-gradient(180deg, #020617, #020617);
+  border-radius: 16px;
+  padding: 10px;
+  max-height: 170px;
+  overflow-y: auto;
+  box-shadow: inset 0 0 0 1px rgba(148,163,184,.1);
+}
+
+.logs h3 {
+  margin: 4px 0 8px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* ===== WORD BUBBLES ===== */
+.word {
+  padding: 6px 10px;
+  margin: 5px 0;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.word.me {
+  background: rgba(34,197,94,.15);
+  color: #86efac;
+}
+
+.word.enemy {
+  background: rgba(239,68,68,.15);
+  color: #fca5a5;
+}
